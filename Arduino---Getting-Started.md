@@ -17,7 +17,7 @@ Post a random number to Nimbits Server running on Google App Engine using an Ard
 
 * right click on the new data point foo and select to add a new read/write key.  In this sample code, we just set the key to the word: "key" but this can be anything you like and should be treated like a password. 
 
-
+* Download the arduino code above and edit the email address, key and point name if different. Run the example. You may need to refresh your browser to see your new values to display on the web. 
 
 
 
