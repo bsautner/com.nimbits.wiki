@@ -1,0 +1,1 @@
+There are several versions of a nimbits.cpp arduino library around, but writing an arduino project can be done yourself using http client libraries and an 
