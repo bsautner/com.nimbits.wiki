@@ -1,5 +1,7 @@
 ip6 disabled?  cat /proc/sys/net/ipv6/conf/all/disable_ipv6  
 create setenv.sh in bin with JAVA_OPTS="-Djava.net.preferIPv4Stack"
+/usr/share/tomcat7/bin/setenv.sh
+
 
 /etc/default/tomcat7
 
