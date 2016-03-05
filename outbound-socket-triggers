@@ -1,0 +1,2 @@
+Beta Notice! This feature is still in the early phase of development. It is subject to change. Please check back often for updated. If you have any issues or questions, please open them on the github issue tracker.
+Create an outbound socket between two nimbits servers allowing you to relay incoming data from one server to another.
