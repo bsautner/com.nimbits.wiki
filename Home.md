@@ -1,2 +1,8 @@
-All of the content from nimbits.com and the old manual is being moved to this wiki
+Welcome to the nimbits wiki
 
+If you see an error, feel free to fix it and submit a pull request.  It's much appreciated. 
+
+Some good places to start are:
+
+* Building a Server from Source
+* Api Overview
