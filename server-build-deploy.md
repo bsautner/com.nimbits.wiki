@@ -1,0 +1,99 @@
+### Building and deploying nimbits server on a debian based linux system from source.
+
+Alternatly, you can install a pre-built system from our debian repository.
+
+In this wiki i'm going to document all of the steps I follow to spin up a nimbits server on a fresh ubuntu installation.
+
+In this case, i'm starting with a new Amazon EC2 instance on AWS using the Ubuntu Server Image. I selected an instance type of t2.small as anything small
+cannot build the server. A machine should have at least 2gb of ram to compile nimbits.  If you plan to deploy to a Raspberry Pi or similar device, just build 
+the server on a seperate machine first.
+
+### Securing the server
+
+Besides accepting basic http authentication, nimbits does not have any built in security.  It relies on a correctly configured firewall.  You should
+only allow traffic to your server from specific known IP Addresses, such as a web server you own that uses nimbits as a backend, or a proxy server.
+
+When configuring firewalls, ensure ssh port and port 8080 are open, you can change ports for both of these to something random. The default http port 
+is 8080. 
+
+```
+Ubuntu Server 14.04 LTS (HVM), SSD Volume Type - ami-fce3c696
+Ubuntu Server 14.04 LTS (HVM), EBS General Purpose (SSD) Volume Type. Support available from Canonical (http://www.ubuntu.com/cloud/services).
+```
+
+
+### Install Prerequisites:
+
+Log into your minty fresh server e.g `ssh -i keyfile.pem ubuntu@54.174.238.254`
+
+#### Update the server 
+
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get upgrade-dist
+sudo apt-get autoremove
+sudo apt-get clean
+```
+
+#### Install java 7
+
+You must use java 7
+
+```
+sudo add-apt-repository ppa:webupd8team/java
+sudo apt-get update
+sudo apt-get install oracle-java7-installer
+```
+
+set the `$JAVA_HOME` variable in the `~/.profile` file:
+
+ `export JAVA_HOME=/usr/lib/jvm/java-7-oracle`
+ 
+ 
+#### Install GIT, Tomcat and Build tools
+
+I'm installing tomcat 7 here, but nimbits works on most java containers. 
+
+```
+sudo apt-get install tomcat7
+sudo apt-get install git
+sudo apt-get install maven
+```
+ 
+Verify tomcat installed ok by browsing to http://server.ip.address:8080   
+ 
+Create a folder for your database and give tomcat access to it. Then resart tomcat (your server is probably barking about a reboot which you can do here too).:
+ 
+```
+sudo mkdir /var/lib/tomcat7/database
+sudo chown tomcat7 /var/lib/tomcat7/database
+sudo service tomcat7 restart
+```
+ 
+#### Build Nimbits
+
+Tip: You can save a little time by removing the nimbits_gae and nimbits_deb packages from the pom.xml which don't need to be build for local installsls
+
+```
+git clone https://github.com/bsautner/com.nimbits
+cd com.nimbits
+mvn clean package
+```
+
+Go have a beer.
+
+When done copy the server war file to the tomcat web directory. Here, I rename the file to root.war which will put the server in the root context.
+
+```
+sudo cp ./nimbits_server/target/nimbits_server.war /var/lib/tomcat7/webapps/ROOT.war
+sudo service tomcat7 restart
+```
+
+
+Go back to http://server.ip.address:8080  and you should see a nimbits login.  The first user you create here will be the admin of the instance.
+
+For more reading see these wikis:
+
+* Configuring The Server
+* Configuring tomcat for port 80
