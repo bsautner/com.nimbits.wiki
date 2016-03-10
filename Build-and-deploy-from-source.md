@@ -83,9 +83,10 @@ mvn clean package
 
 Go have a beer.
 
-When done copy the server war file to the tomcat web directory. Here, I rename the file to root.war which will put the server in the root context.
+When done copy the server war file to the tomcat web directory. Here, I rename the file to ROOT.war which will put the server in the root context.
 
 ```
+sudo rm -fR /var/lib/tomcat7/webapps/ROOT
 sudo cp ./nimbits_server/target/nimbits_server.war /var/lib/tomcat7/webapps/ROOT.war
 sudo service tomcat7 restart
 ```
