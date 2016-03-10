@@ -5,4 +5,4 @@ If you see an error, feel free to fix it and submit a pull request.  It's much a
 Some good places to start are:
 
 * [Building a new server from source](https://github.com/bsautner/com.nimbits/wiki/Build-and-deploy-from-source)
-* Api Overview
+* [Api Overview](https://github.com/bsautner/com.nimbits/wiki/api-overview)
