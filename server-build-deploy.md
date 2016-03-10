@@ -95,5 +95,5 @@ Go back to http://server.ip.address:8080  and you should see a nimbits login.  T
 
 For more reading see these wikis:
 
-* Configuring The Server
+* [Server Configuration](https://github.com/bsautner/com.nimbits/wiki/server-configuration)
 * Configuring tomcat for port 80
