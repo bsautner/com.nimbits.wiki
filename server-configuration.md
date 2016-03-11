@@ -1,5 +1,3 @@
-# Server Configuration
-
 ## Database 
 
 Nimbits server ships with an embedded [H2 Database](http://www.h2database.com). You can scale this up to any database architecture compatible with 
