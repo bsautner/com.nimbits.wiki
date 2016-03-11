@@ -41,6 +41,23 @@ Nimbits is designed with the philosophy that while all data is important, most i
 
 After a value is posted to the API, and it's checked against filters and other rules and actually make it to storage, it's written immediately to the file system and a single uncompressed file containing the json representation of the value. It's timestamp is used to store it in a directory based on the day containing that timestamp.  
 
-At this point, the system will never touch the data again unless it's to delete the folders because of an expiration date setting.  When a series of data is requested, nimbits reads the values into memory and at that point, based on our algorithms, may optimize the data for efficiency on the next request.
+At this point, the system will never touch the data again unless it's to delete the folders because of an expiration date setting.  When a series of data is requested, nimbits reads the values into memory and at that point, based on our algorithms, may optimize the data for efficiency on the next request, delete the files and save the optimized data in it's place.
+
+Fields in the json data are minimized for efficiency
+
+```
+{
+t: timestamp
+d: double value
+lt: latitude
+lg: longitude
+dx: text data
+m: meta data
+
+}
+```
+
+
+We have considered adding a gzip process to file storage to reduce space but determined that drive space is cheaper than CPU time and it's better to keep files uncompressed rather than add to the resources needed to read it. 
 
 The location of the files is set in the server settings section of the web console.
