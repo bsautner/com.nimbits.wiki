@@ -73,7 +73,7 @@ sudo service tomcat7 restart
  
 #### Build Nimbits
 
-Tip: You can save a little time by removing the nimbits_gae and nimbits_deb packages from the pom.xml which don't need to be build for local installsls
+Tip: You can save a little time by removing the nimbits_gae and nimbits_deb packages from the pom.xml which don't need to be built for local installs
 
 ```
 git clone https://github.com/bsautner/com.nimbits
@@ -83,7 +83,7 @@ mvn clean package
 
 Go have a beer.
 
-When done copy the server war file to the tomcat web directory. Here, I rename the file to ROOT.war which will put the server in the root context.
+When done, copy the server war file to the tomcat web directory. Here, I rename the file to ROOT.war which will put the server in the root context.
 
 ```
 sudo rm -fR /var/lib/tomcat7/webapps/ROOT
