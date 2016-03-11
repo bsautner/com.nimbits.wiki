@@ -35,6 +35,12 @@ the bean pmf to meet your needs. Consult your database providers documentation f
 
 You can also configure caching levels to meet your needs by configuring the above file with database level caching per this documentation: [http://www.datanucleus.org/products/datanucleus/jdo/cache.html](http://www.datanucleus.org/products/datanucleus/jdo/cache.html)
 
-## File Storage
+## File System
 
-You can change the directory nimbits stores data files in by using the settings menu in the web console.
+Nimbits is designed with the philosophy that while all data is important, most is never used.  Therefore, we should use as little resources as possible when dealing with data until it's determined that it's important. 
+
+After a value is posted to the API, and it's checked against filters and other rules and actually make it to storage, it's written immediately to the file system and a single uncompressed file containing the json representation of the value. It's timestamp is used to store it in a directory based on the day containing that timestamp.  
+
+At this point, the system will never touch the data again unless it's to delete the folders because of an expiration date setting.  When a series of data is requested, nimbits reads the values into memory and at that point, based on our algorithms, may optimize the data for efficiency on the next request.
+
+The location of the files is set in the server settings section of the web console.
