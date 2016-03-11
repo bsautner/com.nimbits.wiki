@@ -37,21 +37,22 @@ You can also configure caching levels to meet your needs by configuring the abov
 
 Nimbits is designed with the philosophy that while all data is important, most is never used.  Therefore, we should use as little resources as possible when dealing with data until it's determined that it's important. 
 
-After a value is posted to the API, and it's checked against filters and other rules and actually make it to storage, it's written immediately to the file system and a single uncompressed file containing the json representation of the value. It's timestamp is used to store it in a directory based on the day containing that timestamp.  
+After a value is posted to the API, and it's checked against filters and other rules and actually make it to storage, it's written immediately to the file system as a single uncompressed file containing the json representation of the value. It's timestamp is used to store it in a directory based on the day containing that timestamp.  
 
 At this point, the system will never touch the data again unless it's to delete the folders because of an expiration date setting.  When a series of data is requested, nimbits reads the values into memory and at that point, based on our algorithms, may optimize the data for efficiency on the next request, delete the files and save the optimized data in it's place.
+
+By storing data using our time based algorithm, we're then able to read data quickly without having to perform a lookup in a database, which would take time and resources to do.
 
 Fields in the json data are minimized for efficiency
 
 ```
 {
-t: timestamp
-d: double value
-lt: latitude
-lg: longitude
-dx: text data
-m: meta data
-
+     t: timestamp
+     d: double value
+     lt: latitude
+     lg: longitude
+     dx: text data
+     m: meta data
 }
 ```
 
