@@ -4,9 +4,9 @@ Alternatly, you can install a pre-built system from our debian repository.
 
 In this wiki i'm going to document all of the steps I follow to spin up a nimbits server on a fresh ubuntu installation.
 
-In this case, i'm starting with a new Amazon EC2 instance on AWS using the Ubuntu Server Image. I selected an instance type of t2.small as anything small
+In this case, i'm starting with a new Amazon EC2 instance on AWS using the Ubuntu Server Image. I selected an instance type of `t2.small` as anything smaller
 cannot build the server. A machine should have at least 2gb of ram to compile nimbits.  If you plan to deploy to a Raspberry Pi or similar device, just build 
-the server on a seperate machine first.
+the server on a separate machine first.
 
 ### Securing the server
 
