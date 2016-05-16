@@ -2,6 +2,18 @@
  
 Nimbits provides a rich API that adheres to both REST and HAL Standards. This document will help you get started with the v3 REST API.
 
+If you spin up a nimbits server and browse to: [http://localhost:8080](http://localhost:8080) you'll be prompted to create a user. The first user you create will be the system admin. 
+
+Next, try browsing to the root of the API: [http://localhost:8080/service/v3/rest/me](http://localhost:8080/service/v3/rest/me )
+
+You'll get a 404, but not if you use a browser plugin that lets you add an auth header e.g 
+
+`Authorization : Basic test@example.com:password`
+
+You may also want to install a json plugin to prettify your responses.  
+
+Since it's json+HAL the response contains links that allow you to navigate the API. 
+
 ## Quickstart
 
 - Your user account is represented by this url: http://localhost:8080/service/v3/rest/me
