@@ -8,7 +8,7 @@ WIP - mysql migration
 
 ### Configure Nimbits
 
-Locate the file `persistance.xml` 
+Locate the file `applicationContext.xml` and edit the `LocalPersistenceManagerFactoryBean` with the following to match your drivers and configuration:
 
 ```
 
