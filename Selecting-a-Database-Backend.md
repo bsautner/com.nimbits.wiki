@@ -10,14 +10,14 @@ Nimbits ships with an embedded H2 database. When it's time to scale up, you can 
 
 ### Configure Nimbits
 
-* edit the file: [persistence.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/resources/META-INF/persistence.xml)
+* Edit [persistence.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/resources/META-INF/persistence.xml)
 
 Comment out the H2 Database entry and uncomment the database of your choice.  You will need to modify the connection url, user name and password.
 
-* edit the file:  [applicationContext](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml) 
+* Edit [applicationContext](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml) 
 
 Change the `LocalPersistenceManagerFactoryBean` with the same connection info as above.
 
-* edit the file:  [pom.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/pom.xml)   replace the 
+* Edit [pom.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/pom.xml)   replace the 
 
 Database driver with the driver of your choice.
