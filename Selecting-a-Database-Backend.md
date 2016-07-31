@@ -1,4 +1,6 @@
-WIP - mysql migration
+Nimbits ships with an embedded H2 database. When it's time to scale up, you can change the system to point to a backend like mySQL.
+
+
 
 ## Migrating to MySQL
 
@@ -7,6 +9,10 @@ WIP - mysql migration
 * create a new schema called `nimbits`: ```CREATE SCHEMA 'nimbits' ;```
 
 ### Configure Nimbits
+
+edit the file: [persistence.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/resources/META-INF/persistence.xml)
+
+Comment out the H2 Database entry and uncomment the database of your choice.  You will need to modify the connection url, user name and password.
 
 Locate the file `applicationContext.xml` and edit the `LocalPersistenceManagerFactoryBean` with the following to match your drivers and configuration:
 
