@@ -1,4 +1,4 @@
-Nimbits ships with an embedded H2 database. When it's time to scale up, you can change the system to point to a backend like mySQL. A more detailed mySQL Setup can be found [here].(https://github.com/bsautner/com.nimbits/wiki/mySQL-Database-usage)
+Nimbits ships with an embedded H2 database. When it's time to scale up, you can change the system to point to a backend like mySQL. A more detailed mySQL Setup can be found [here](https://github.com/bsautner/com.nimbits/wiki/mySQL-Database-usage).
 
 
 
