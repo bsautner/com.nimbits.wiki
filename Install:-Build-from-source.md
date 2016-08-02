@@ -36,19 +36,19 @@ sudo apt-get autoremove
 sudo apt-get clean
 ```
 
-#### Install java 7
+#### Install JAVA
 
-You must use java 7
+ 
 
 ```
 sudo add-apt-repository ppa:webupd8team/java
 sudo apt-get update
-sudo apt-get install oracle-java7-installer
+sudo apt-get install oracle-java8-installer
 ```
 
 set the `$JAVA_HOME` variable in the `~/.profile` file:
 
- `export JAVA_HOME=/usr/lib/jvm/java-7-oracle`
+ `export JAVA_HOME=/usr/lib/jvm/java-8-oracle`
  
  
 #### Install GIT, Tomcat and Build tools
@@ -78,7 +78,7 @@ Tip: You can save a little time by removing the nimbits_gae and nimbits_deb pack
 ```
 git clone https://github.com/bsautner/com.nimbits
 cd com.nimbits
-mvn clean package
+mvn clean package datanucleus:enhance -Dmaven.test.skip=true
 ```
 
 Go have a beer.
