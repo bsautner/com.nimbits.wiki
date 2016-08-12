@@ -4,7 +4,7 @@ Nimbits Server has a heartbeat task that runs in the background on the server an
 * Deleting expired data
 * Optimizing stored data
 
-You can configure how often this runs based on your needs by editing
+You can configure how often this runs based on your needs by editing this file: 
 
 `<task:scheduled-tasks scheduler="myScheduler">`
         `<task:scheduled ref="systemTaskExecutor" method="heartbeat" fixed-delay="60000"/>`
