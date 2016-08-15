@@ -1,6 +1,21 @@
-### Building and deploying nimbits server on a debian based linux system from source.
+### Building and deploying nimbits server on a debian (ubuntu) based linux system from source.
+ 
+We maintain a [install script](https://github.com/bsautner/com.nimbits/blob/master/install.sh) that when executed on a new ubuntu server, it will setup the box with everything needed to run a new server.  If all goes well, 
+the new machine will have tomcat8, mySQL Server and nimbits running on http://[ipaddress]:8080/nimbits. 
 
-Alternatly, you can install a pre-built system from our debian repository.
+Once you login to the new system, run the following commands to start the setup process:
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install git
+git clone https://github.com/bsautner/com.nimbits.git
+cd com.nimbits
+chmod +x install.sh 
+./install.sh
+```
+
+You'll be prompted several times for things such as a database password.  The default database root password is `nimbits`. Which you can change see: [mySQL setup](https://github.com/bsautner/com.nimbits/wiki/Databases:--mySQL-setup)
+
 
 In this wiki i'm going to document all of the steps I follow to spin up a nimbits server on a fresh ubuntu installation.
 
