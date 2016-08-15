@@ -5,8 +5,6 @@ the new machine will have tomcat8, mySQL Server and nimbits running on http://[i
 
 Once you login to the new system, run the following commands to start the setup process: 
 ```
-sudo apt-get update
-sudo apt-get upgrade
 sudo apt-get install git
 git clone https://github.com/bsautner/com.nimbits.git
 cd com.nimbits
