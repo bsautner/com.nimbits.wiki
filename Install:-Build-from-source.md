@@ -3,7 +3,7 @@
 We maintain a [install script](https://github.com/bsautner/com.nimbits/blob/master/install.sh) that when executed on a new ubuntu server, it will setup the box with everything needed to run a new server.  If all goes well, 
 the new machine will have tomcat8, mySQL Server and nimbits running on http://[ipaddress]:8080/nimbits. 
 
-Once you login to the new system, run the following commands to start the setup process:
+Once you login to the new system, run the following commands to start the setup process: 
 ```
 sudo apt-get update
 sudo apt-get upgrade
@@ -11,7 +11,7 @@ sudo apt-get install git
 git clone https://github.com/bsautner/com.nimbits.git
 cd com.nimbits
 chmod +x install.sh 
-./install.sh
+sudo ./install.sh
 ```
 
 You'll be prompted several times for things such as a database password.  The default database root password is `nimbits`. Which you can change see: [mySQL setup](https://github.com/bsautner/com.nimbits/wiki/Databases:--mySQL-setup)
