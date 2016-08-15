@@ -14,6 +14,7 @@ sudo ./install.sh
 
 You'll be prompted several times for things such as a database password.  The default database root password is `nimbits`. Which you can change see: [mySQL setup](https://github.com/bsautner/com.nimbits/wiki/Databases:--mySQL-setup)
 
+### Advanced Installation
 
 In this wiki i'm going to document all of the steps I follow to spin up a nimbits server on a fresh ubuntu installation which the above script does for you. 
 
