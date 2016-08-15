@@ -17,7 +17,7 @@ sudo ./install.sh
 You'll be prompted several times for things such as a database password.  The default database root password is `nimbits`. Which you can change see: [mySQL setup](https://github.com/bsautner/com.nimbits/wiki/Databases:--mySQL-setup)
 
 
-In this wiki i'm going to document all of the steps I follow to spin up a nimbits server on a fresh ubuntu installation.
+In this wiki i'm going to document all of the steps I follow to spin up a nimbits server on a fresh ubuntu installation which the above script does for you. 
 
 In this case, i'm starting with a new Amazon EC2 instance on AWS using the Ubuntu Server Image. I selected an instance type of `t2.small` as anything smaller
 cannot build the server. A machine should have at least 2gb of ram to compile nimbits.  If you plan to deploy to a Raspberry Pi or similar device, just build 
