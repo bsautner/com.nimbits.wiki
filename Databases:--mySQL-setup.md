@@ -1,4 +1,11 @@
-This is the process for using mySQL with nimbits
+This is the process for using mySQL with nimbits.
+
+The default db user name and password is root / nimbits - if you want to change these you need to edit two xml files: 
+
+* [applicationContext.xml](https://github.com/bsautner/com.nimbits/tree/master/nimbits_server/nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml)
+*  [persistence.xml](https://github.com/bsautner/com.nimbits/tree/master/nimbits_server/src/main/resources/META-INF/persistence.xml)
+
+As one is used during the build process and the other during runtime.
 
 * [Download](http://dev.mysql.com/) mySQL Community Edition and install.  It will most likley give you a temporary root password during the install which you should copy. 
 
