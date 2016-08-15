@@ -77,22 +77,22 @@ sudo apt-get install maven
  
 Verify tomcat installed ok by browsing to http://server.ip.address:8080   
  
-Create a folder for your database and give tomcat access to it. Then resart tomcat (your server is probably barking about a reboot which you can do here too).:
+Install mySQL server and create an empty database.  Nimbits will create the schema for you
  
 ```
-sudo mkdir /var/lib/tomcat7/database
-sudo chown tomcat7 /var/lib/tomcat7/database
-sudo service tomcat7 restart
+sudo apt-get install mysql-server
+mysql -u root -p
+sql> create database nimbits;
+sql> exit;
 ```
  
 #### Build Nimbits
 
-Tip: You can save a little time by removing the nimbits_gae and nimbits_deb packages from the pom.xml which don't need to be built for local installs
 
 ```
 git clone https://github.com/bsautner/com.nimbits
 cd com.nimbits
-mvn clean package datanucleus:enhance -Dmaven.test.skip=true
+mvn clean install
 ```
 
 Go have a beer.
