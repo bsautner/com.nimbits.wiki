@@ -4,7 +4,7 @@ A Data Point can be configured with an `expire` field which is a whole, positive
 
 * Incoming values will be ignored if their timestamp is older than the expire data. This is useful when only recent data matters to you but your clients may upload old, stale data. Any POST To the API with a timestamp older than the expiration date will be ignored and not saved or trigger an event. This is calculated using this formula: 
 
-`value timestamp <= current system time - (expire days * 86400000)'
+`value timestamp <= current system time - (expire days * 86400000)`
 
  1 day = 86400000 ms.
 
@@ -14,8 +14,8 @@ In the past, we had cron jobs that would purge data automatically, but we unders
 
 We leave it up to you to decide when and how to delete your expired data.  This handy SQL Statement will do it for you:
 
-```DELETE v.* FROM nimbits.VALUESTORE v, nimbits.POINTENTITY p
+`DELETE v.* FROM nimbits.VALUESTORE v, nimbits.POINTENTITY p
 INNER JOIN nimbits.VALUESTORE on nimbits.VALUESTORE.ENTITYID = p.ID
-WHERE v.TIMESTAMP < (UNIX_TIMESTAMP() - (p.EXPIRE * 86400000));```
+WHERE v.TIMESTAMP < (UNIX_TIMESTAMP() - (p.EXPIRE * 86400000));`
 
 Depending on your system, your DBA may want to vacuum indexes, or run this in store procedure.  You can run this in a cron job or any other way that works for you.  Some users will specify point ids or other criteria to make this process more or less fragmented.
