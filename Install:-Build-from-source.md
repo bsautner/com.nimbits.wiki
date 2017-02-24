@@ -1,13 +1,13 @@
 ### Building and deploying nimbits server on a debian (ubuntu) based linux system from source.
  
-We maintain an [install script](https://github.com/bsautner/com.nimbits/blob/master/install.sh) that when executed on a new ubuntu server, it will setup the box with everything needed to run a new server.  If all goes well, 
+We maintain an [install script](https://github.com/bsautner/com.nimbits/blob/master/scrips/install.sh) that when executed on a new ubuntu server, it will setup the box with everything needed to run a new server.  If all goes well, 
 the new machine will have tomcat8, mySQL Server and nimbits running on http://[ipaddress]:8080/nimbits. 
 
 Once you login to the new system, run the following commands to start the setup process: 
 ```
 sudo apt-get install git
 git clone https://github.com/bsautner/com.nimbits.git
-cd com.nimbits
+cd com.nimbits/scripts
 chmod +x install.sh 
 sudo ./install.sh
 ```
