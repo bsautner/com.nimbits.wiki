@@ -12,7 +12,9 @@ chmod +x install.sh
 sudo ./install.sh
 ```
 
-You'll be prompted several times for things such as a database password.  The default database root password is `nimbits`. Which you can change see: [mySQL setup](https://github.com/bsautner/com.nimbits/wiki/Databases:--mySQL-setup)
+You'll be prompted several times for things such as a database password.  The default database root password is `nimbits`. Which you can change see: [mySQL setup](https://github.com/bsautner/com.nimbits/wiki/Databases:--mySQL-setup).
+
+If you use a different password than the default, and build directly from source the application won't start and you'll get a `404` from the server. 
 
 ### Advanced Installation
 
