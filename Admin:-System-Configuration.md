@@ -34,11 +34,12 @@ Based on your use cases, you may edit these properties:
 system.task.idle.enabled=true
 system.task.idle.initialDelay=1000
 system.task.idle.fixedRate=5000
-system.task.idle.limit=1000```
+system.task.idle.limit=1000
+```
 
 This tells the instance to 
 
-* process idle alert subscriptions
+* Process idle alert subscriptions
 * Start processing after a delay of 1 second
 * Look for idle alerts to process every 5 seconds
 * Process 1000 idle alerts at a time.  
@@ -46,11 +47,20 @@ This tells the instance to
 In a load balanced environment, each instance will split the work up so alerts are processed in a timely manner.
 
 
-You can configure how often this runs based on your needs by editing this file: [nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml)
+### Task Pools
+
+When making asynchronous calls to the API, data is processed in a new background thread.  You can tune your system to avoid maxing out resources by editing this file:
+
+[nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml)
 
 ```
-<task:scheduled-tasks scheduler="myScheduler">
-        <task:scheduled ref="systemTaskExecutor" method="heartbeat" fixed-delay="60000"/>
-       </task:scheduled-tasks>
-<task:scheduler id="myScheduler" pool-size="10"/>
+<bean id="taskExecutor" class="org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor">
+        <property name="corePoolSize" value="5" />
+        <property name="maxPoolSize" value="1000" />
+        <property name="queueCapacity" value="250" />
+    </bean>
 ```
+
+This will change how your system handels task pools. For more information about Task Pooling see:
+
+[Task Execution Spring Documents](https://docs.spring.io/spring/docs/current/spring-framework-reference/html/scheduling.html)
