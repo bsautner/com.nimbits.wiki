@@ -90,9 +90,22 @@ sql> exit;
  
 #### Build Nimbits
 
+Assuming you've clones the REPO:
 
 ```
 git clone https://github.com/bsautner/com.nimbits
+```
+
+install the core system jar into your local maven repo (make note of the version which may be different than the example here):
+
+```
+mvn install:install-file -Dfile=com.nimbits/nimbits_server/src/main/resources/nimbits_core-0.0.3.out.jar -DgroupId=com.nimbits -DartifactId=nimbits_core -Dversion=0.0.3 -Dpackaging=jar
+
+```
+
+Now build the app
+
+```
 cd com.nimbits
 mvn clean install
 ```
