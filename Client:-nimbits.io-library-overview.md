@@ -18,3 +18,14 @@ See [BINTRAY](https://bintray.com/bsautner/nimbits/com.nimbits.io) for the corre
 **Gradle**
 `compile 'com.nimbits:nimbits_io:XXXX'`
 
+After you setup your instance and login for the first time (the first user to login to the server is set as the system admin) you can code against your API by creating an instance of the nimbits client thusly:
+
+```
+Nimbits nimbits = new Nimbits.Builder()
+                      .email("test@example.com")
+                      .token("password")
+                      .instance("http://localhost:8080/nimbits")
+                      .create();
+```
+
+With that object, you can do things like create data points, download data series, or any other operation.  For a complete list, see the javadoc.
