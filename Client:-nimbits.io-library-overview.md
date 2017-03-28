@@ -1,5 +1,6 @@
 ### nimbits.io java client
 
+
 Every aspect of a nimbits server instance or cluster can be automated using a java client we provide.  You can add the client to a java bases client, server or android project by including our artifact in your gradle or maven configuration and it's available in the [BINTRAY](https://bintray.com/bsautner/nimbits/com.nimbits.io)
 
 See [BINTRAY](https://bintray.com/bsautner/nimbits/com.nimbits.io) for the correct version number.
@@ -28,4 +29,4 @@ Nimbits nimbits = new Nimbits.Builder()
                       .create();
 ```
 
-With that object, you can do things like create data points, download data series, or any other operation.  For a complete list, see the javadoc.
+With that object, you can do things like create data points, download data series, or any other operation.  For a complete list, see the [java doc for this class](https://s3.amazonaws.com/com.nimbits.javadocs/nimbits.io/apidocs/com/nimbits/client/io/Nimbits.html).
