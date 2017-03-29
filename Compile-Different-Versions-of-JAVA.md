@@ -1,3 +1,4 @@
+We target java 8 but you can build the client library yourself using earlier versions of java. 
  
 * sudo add-apt-repository ppa:webupd8team/java
 * sudo apt-get update
