@@ -5,6 +5,12 @@ The default db user name and password is root / nimbits.
 Please see the [How to Configure Nimbits](https://github.com/bsautner/com.nimbits/wiki/Admin:-System-Configuration) WIKI On how to set user names, passwords and connection urls.  If you run our setup script setup.sh it will instal a local instance of mySQL on the localhost.
 
 If you want to install mySQL on another machine, the [mySQL.sh script](https://github.com/bsautner/com.nimbits/blob/master/scripts/mysql.sh) is something we use to automate this. You can clone the repo and run it for easy setup. The, point the url in your config above for a two tier system.
+
+Edit the file `sudo vi /etc/mysql/my.cnf` to meet your needs, such as data store location.  To access this server from another machine, edit the line: 
+
+`bind-address            = 0.0.0.0` 
+
+The above setting is the most open and least secure, so tune this to meet your needs.
  
 ### Manual OSX Install
 
