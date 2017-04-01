@@ -1,13 +1,14 @@
 This is the process for using mySQL with nimbits.
 
-The default db user name and password is root / nimbits - if you want to change these you need to edit two xml files: 
+The default db user name and password is root / nimbits.
 
-* [applicationContext.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/webapp/WEB-INF/applicationContext.xml)
-*  [persistence.xml](https://github.com/bsautner/com.nimbits/blob/master/nimbits_server/src/main/resources/META-INF/persistence.xml)
+Please see the [How to Configure Nimbits](https://github.com/bsautner/com.nimbits/wiki/Admin:-System-Configuration) WIKI On how to set user names, passwords and connection urls.  If you run our setup script setup.sh it will instal a local instance of mySQL on the localhost.
 
-As one is used during the build process and the other during runtime.
+If you want to install mySQL on another machine, the [mySQL.sh script](https://github.com/bsautner/com.nimbits/blob/master/scripts/mysql.sh) is something we use to automate this. You can clone the repo and run it for easy setup. The, point the url in your config above for a two tier system.
+ 
+### Manual OSX Install
 
-* [Download](http://dev.mysql.com/) mySQL Community Edition and install.  It will most likley give you a temporary root password during the install which you should copy. 
+* [Download](http://dev.mysql.com/) mySQL Community Edition and install.  It will most likely give you a temporary root password during the install which you should copy. 
 
 * Install mySQL Workbench, a free download from the same site. 
 
